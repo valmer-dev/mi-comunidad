@@ -8,13 +8,13 @@ import {
   ChevronRight,
   Building2,
   Clock,
+  Landmark,
   Link2,
   Megaphone,
   PiggyBank,
   Pin,
   Plus,
   ReceiptText,
-  Wallet,
   Wrench,
 } from "lucide-react";
 import { requerirContexto } from "@/lib/auth";
@@ -400,7 +400,7 @@ function IndicadorSaldo({ saldo, enlace }: { saldo: number; enlace: boolean }) {
       etiqueta="Saldo en cuenta"
       valor={formatoMoneda(saldo)}
       detalle="Según los movimientos registrados"
-      icono={Wallet}
+      icono={Landmark}
       href={enlace ? "/finanzas" : undefined}
       tono="bg-exito-claro text-exito"
     />
@@ -419,7 +419,7 @@ function Indicador({
   etiqueta: string;
   valor: string;
   detalle: string;
-  icono: typeof Wallet;
+  icono: typeof Landmark;
   href?: string;
   tono: string;
   alerta?: boolean;
@@ -463,7 +463,7 @@ function CabeceraTarjeta({
   enlace,
 }: {
   titulo: string;
-  icono: typeof Wallet;
+  icono: typeof Landmark;
   tono: string;
   enlace?: { href: string; texto: string };
 }) {
