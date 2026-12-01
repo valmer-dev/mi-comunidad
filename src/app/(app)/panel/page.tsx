@@ -75,12 +75,13 @@ export default async function PaginaPanel() {
 
   const idsMisFincas = misFincas.map((finca) => finca.id);
 
-  const [miCuenta, sinVoto, gestion, tesoreriaVecino] = await Promise.all([
+  const [miCuenta, sinVoto, gestion, saldo] = await Promise.all([
     cargarMiCuenta(supabase, idsMisFincas, hoy),
     viviendasSinVoto(supabase, proximaJunta, idsMisFincas),
     gestor ? cargarGestion(supabase, comunidad, hoy, verFinanzas) : Promise.resolve(null),
-    // Los vecinos con permiso para ver las finanzas tambien ven el saldo.
-    !gestor && verFinanzas ? cargarTesoreria(supabase, comunidad) : Promise.resolve(null),
+    // Todos los roles ven el saldo en cuenta. Quien ve las finanzas lo calcula
+    // con el detalle; el resto lo pide ya sumado a saldo_en_cuenta.
+    gestor && verFinanzas ? Promise.resolve(null) : cargarSaldo(supabase, comunidad, verFinanzas),
   ]);
 
   const fechaHoy = new Intl.DateTimeFormat("es-ES", {
@@ -166,15 +167,8 @@ export default async function PaginaPanel() {
       {gestion ? (
         <>
           <section aria-label="Resumen de la comunidad" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {gestion.tesoreria && (
-              <Indicador
-                etiqueta="Saldo en cuenta"
-                valor={formatoMoneda(gestion.tesoreria.saldo)}
-                detalle="Según los movimientos registrados"
-                icono={Wallet}
-                href="/finanzas"
-                tono="bg-exito-claro text-exito"
-              />
+            {(gestion.tesoreria || saldo !== null) && (
+              <IndicadorSaldo saldo={gestion.tesoreria?.saldo ?? saldo ?? 0} enlace={verFinanzas} />
             )}
             <Indicador
               etiqueta="Pendiente de cobro"
@@ -237,16 +231,9 @@ export default async function PaginaPanel() {
         </>
       ) : (
         <>
-          {tesoreriaVecino && (
+          {saldo !== null && (
             <section aria-label="Resumen de la comunidad" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <Indicador
-                etiqueta="Saldo en cuenta"
-                valor={formatoMoneda(tesoreriaVecino.saldo)}
-                detalle="Según los movimientos registrados"
-                icono={Wallet}
-                href="/finanzas"
-                tono="bg-exito-claro text-exito"
-              />
+              <IndicadorSaldo saldo={saldo} enlace={verFinanzas} />
             </section>
           )}
           <div className={cn("grid gap-5", tarjetaCuenta && "md:grid-cols-2")}>
@@ -386,9 +373,39 @@ async function cargarGestion(
   };
 }
 
+/**
+ * Saldo en cuenta para quien no tiene ya las cifras de gestión. Con permiso de
+ * ver finanzas se usa el mismo cálculo que Finanzas; sin él, la función
+ * saldo_en_cuenta devuelve solo el total. Si falla, la tarjeta no se muestra.
+ */
+async function cargarSaldo(
+  supabase: Supabase,
+  comunidad: Parameters<typeof cargarTesoreria>[1],
+  verFinanzas: boolean,
+): Promise<number | null> {
+  if (verFinanzas) return (await cargarTesoreria(supabase, comunidad)).saldo;
+  const { data, error } = await supabase.rpc("saldo_en_cuenta", { p_comunidad_id: comunidad.id });
+  if (error || data === null || data === undefined) return null;
+  return Number(data);
+}
+
 // ---------------------------------------------------------------------------
 // Tarjetas
 // ---------------------------------------------------------------------------
+
+/** Tarjeta "Saldo en cuenta". Solo enlaza a Finanzas si la persona puede verlas. */
+function IndicadorSaldo({ saldo, enlace }: { saldo: number; enlace: boolean }) {
+  return (
+    <Indicador
+      etiqueta="Saldo en cuenta"
+      valor={formatoMoneda(saldo)}
+      detalle="Según los movimientos registrados"
+      icono={Wallet}
+      href={enlace ? "/finanzas" : undefined}
+      tono="bg-exito-claro text-exito"
+    />
+  );
+}
 
 function Indicador({
   etiqueta,
@@ -403,20 +420,22 @@ function Indicador({
   valor: string;
   detalle: string;
   icono: typeof Wallet;
-  href: string;
+  href?: string;
   tono: string;
   alerta?: boolean;
 }) {
-  return (
-    <Link href={href} className="tarjeta tarjeta-enlace group flex flex-col p-4">
+  const contenido = (
+    <>
       <div className="flex items-center justify-between">
         <span className={cn("icono-seccion size-10", alerta ? "bg-peligro-claro text-peligro" : tono)}>
           <Icono className="size-5" aria-hidden />
         </span>
-        <ArrowRight
-          className="size-4 text-suave/60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-principal"
-          aria-hidden
-        />
+        {href && (
+          <ArrowRight
+            className="size-4 text-suave/60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-principal"
+            aria-hidden
+          />
+        )}
       </div>
       <p className="mt-4 truncate font-titulo text-xl font-semibold leading-tight tabular-nums sm:text-2xl">
         {valor}
@@ -425,7 +444,15 @@ function Indicador({
       <p className={cn("mt-0.5 text-xs leading-snug", alerta ? "font-semibold text-peligro" : "text-suave")}>
         {detalle}
       </p>
+    </>
+  );
+
+  return href ? (
+    <Link href={href} className="tarjeta tarjeta-enlace group flex flex-col p-4">
+      {contenido}
     </Link>
+  ) : (
+    <div className="tarjeta flex flex-col p-4">{contenido}</div>
   );
 }
 

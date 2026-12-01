@@ -2009,6 +2009,7 @@ export type Database = {
         Returns: boolean
       }
       puede_ver_finanzas: { Args: { p_comunidad_id: string }; Returns: boolean }
+      saldo_en_cuenta: { Args: { p_comunidad_id: string }; Returns: number | null }
       tiene_rol: {
         Args: {
           p_comunidad_id: string
