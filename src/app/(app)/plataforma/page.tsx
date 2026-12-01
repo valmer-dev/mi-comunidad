@@ -294,17 +294,20 @@ export default async function PaginaPlataforma() {
       </div>
 
       <section id="invitacion" className="mt-8 scroll-mt-24">
-        <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold">
-          <Link2 className="size-4.5 text-principal" aria-hidden />
-          Invitación de vecinos{comunidad ? ` · ${comunidad.nombre}` : ""}
+        <h2 className="flex items-center gap-2 text-lg font-semibold">
+          <Link2 className="size-4.5 shrink-0 text-principal" aria-hidden />
+          Invitación de vecinos
         </h2>
+        {comunidad && (
+          <p className="mb-1 mt-0.5 text-sm font-medium text-tinta">{comunidad.nombre}</p>
+        )}
         {comunidad ? (
           <>
             <p className="mb-3 text-sm text-suave">
               Envía este enlace a los vecinos de la comunidad activa para que se registren
               ellos mismos.
             </p>
-            <div className="max-w-2xl">
+            <div className="min-w-0 max-w-2xl">
               <InvitacionComunidad
                 comunidadId={comunidad.id}
                 nombreComunidad={comunidad.nombre}
