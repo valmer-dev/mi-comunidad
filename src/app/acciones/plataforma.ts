@@ -41,17 +41,23 @@ const esquema = z.object({
 
 export type EstadoPlataforma = { error?: string };
 
+const ROLES_CREADOR = ["presidente", "administrador_fincas", "vecino"] as const;
+
 /**
- * Crea una comunidad nueva desde /plataforma. Quien la crea queda como
- * presidente y se generan sus casas y pisos.
+ * Crea una comunidad nueva. Pueden hacerlo el administrador de la plataforma
+ * y quien ya es administrador de fincas en alguna comunidad. Se generan sus
+ * casas y pisos y su enlace de invitación para los vecinos.
  */
 export async function crearComunidad(
   _estado: EstadoPlataforma,
   datos: FormData,
 ): Promise<EstadoPlataforma> {
-  const { usuario, esAdminPlataforma } = await obtenerContexto();
-  if (!esAdminPlataforma) {
-    return { error: "Solo el administrador de la plataforma puede crear comunidades." };
+  const { usuario, esAdminPlataforma, puedeCrearComunidades } = await obtenerContexto();
+  if (!puedeCrearComunidades) {
+    return {
+      error:
+        "Solo el administrador de la plataforma o un administrador de fincas pueden crear comunidades.",
+    };
   }
 
   const resultado = esquema.safeParse({
@@ -75,9 +81,21 @@ export async function crearComunidad(
     return { error: "Indica al menos una casa o un piso." };
   }
 
-  const supabase = await crearClienteServidor();
+  // El administrador de plataforma elige su papel; un administrador de fincas
+  // entra siempre como administrador de fincas de la comunidad nueva.
+  const rolElegido = String(datos.get("rolCreador") ?? "");
+  const rolCreador = esAdminPlataforma
+    ? ((ROLES_CREADOR as readonly string[]).includes(rolElegido)
+        ? (rolElegido as (typeof ROLES_CREADOR)[number])
+        : "presidente")
+    : "administrador_fincas";
 
-  const { data: comunidad, error } = await supabase
+  // Los permisos ya se han comprobado: el alta se hace con la clave de
+  // servicio porque un administrador de fincas no puede insertar
+  // comunidades por RLS.
+  const admin = crearClienteAdmin();
+
+  const { data: comunidad, error } = await admin
     .from("comunidades")
     .insert({
       nombre,
@@ -95,26 +113,26 @@ export async function crearComunidad(
     return { error: "No se pudo crear la comunidad." };
   }
 
-  const { error: errorMiembro } = await supabase.from("miembros").insert({
+  const { error: errorMiembro } = await admin.from("miembros").insert({
     comunidad_id: comunidad.id,
     usuario_id: usuario.id,
-    rol: "presidente",
+    rol: rolCreador,
     estado: "activo",
   });
 
   if (errorMiembro) {
-    await supabase.from("comunidades").delete().eq("id", comunidad.id);
-    return { error: "No se pudo añadirte como presidente de la comunidad." };
+    await admin.from("comunidades").delete().eq("id", comunidad.id);
+    return { error: "No se pudo añadirte a la comunidad." };
   }
 
-  const { error: errorFincas } = await supabase.rpc("configurar_fincas", {
+  const { error: errorFincas } = await admin.rpc("configurar_fincas", {
     p_comunidad_id: comunidad.id,
     p_casas: numeroCasas,
     p_pisos: numeroPisos,
   });
 
   if (errorFincas) {
-    await supabase.from("comunidades").delete().eq("id", comunidad.id);
+    await admin.from("comunidades").delete().eq("id", comunidad.id);
     return { error: "No se pudieron crear las casas y los pisos." };
   }
 
@@ -127,7 +145,8 @@ export async function crearComunidad(
   });
 
   revalidatePath("/", "layout");
-  redirect("/panel");
+  // Siguiente paso: enviar la invitación a los vecinos.
+  redirect(esAdminPlataforma ? "/plataforma#invitacion" : "/vecinos#invitacion");
 }
 
 /** Cambia la comunidad que se está viendo (solo si se pertenece a ella). */
@@ -145,7 +164,7 @@ export async function abrirComunidad(datos: FormData) {
     .eq("estado", "activo")
     .maybeSingle();
 
-  if (!miembro) redirect("/plataforma");
+  if (!miembro) redirect("/panel");
 
   const almacen = await cookies();
   almacen.set("comunidad_activa", comunidadId, {

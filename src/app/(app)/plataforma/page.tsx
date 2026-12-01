@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import {
   Building2,
   Home,
+  Link2,
   MapPin,
   ShieldCheck,
   Users,
@@ -11,7 +12,9 @@ import { obtenerContexto } from "@/lib/auth";
 import { esCorreoInterno } from "@/lib/telefono";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { CabeceraPagina } from "@/components/ui/CabeceraPagina";
-import { NuevaComunidad } from "./NuevaComunidad";
+import { NuevaComunidad } from "@/components/comunidades/NuevaComunidad";
+import { InvitacionComunidad } from "@/components/comunidades/InvitacionComunidad";
+import { formatearCodigo } from "@/lib/invitaciones";
 import { TablaRoles } from "./TablaRoles";
 import { TablaVecinos, type VecinoPlataforma } from "./TablaVecinos";
 
@@ -32,7 +35,7 @@ export default async function PaginaPlataforma() {
 
   const supabase = await crearClienteServidor();
 
-  const [{ data: comunidades }, { data: fincas }, { data: miembros }] =
+  const [{ data: comunidades }, { data: fincas }, { data: miembros }, { data: enlaces }] =
     await Promise.all([
       supabase
         .from("comunidades")
@@ -40,7 +43,12 @@ export default async function PaginaPlataforma() {
         .order("creado_en", { ascending: true }),
       supabase.from("fincas").select("id, comunidad_id"),
       supabase.from("miembros").select("comunidad_id, usuario_id, estado").eq("estado", "activo"),
+      supabase.from("enlaces_invitacion").select("comunidad_id, codigo, esta_activo"),
     ]);
+
+  const enlacePorComunidad = new Map(
+    (enlaces ?? []).map((enlace) => [enlace.comunidad_id, enlace]),
+  );
 
   const fincasPorComunidad = new Map<string, number>();
   for (const finca of fincas ?? []) {
@@ -197,8 +205,9 @@ export default async function PaginaPlataforma() {
 
       <p className="mb-5 flex items-start gap-2 rounded-xl bg-principal-claro/60 px-4 py-3 text-sm text-principal-oscuro">
         <ShieldCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
-        Eres administrador de la plataforma: puedes crear comunidades, editar los
-        roles y gestionar los vecinos de la comunidad activa.
+        Eres administrador de la plataforma: puedes crear comunidades, enviar su
+        invitación a los vecinos, editar los roles y gestionar los vecinos de la
+        comunidad activa.
       </p>
 
       <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
@@ -242,6 +251,13 @@ export default async function PaginaPlataforma() {
                       <Users className="size-3.5" aria-hidden />
                       {miembrosPorComunidad.get(fila.id) ?? 0} vecinos
                     </span>
+                    {enlacePorComunidad.get(fila.id) && (
+                      <span className="flex items-center gap-1.5">
+                        <Link2 className="size-3.5" aria-hidden />
+                        Código {formatearCodigo(enlacePorComunidad.get(fila.id)!.codigo)}
+                        {!enlacePorComunidad.get(fila.id)!.esta_activo && " (en pausa)"}
+                      </span>
+                    )}
                   </div>
 
                   <div className="mt-3">
@@ -273,9 +289,34 @@ export default async function PaginaPlataforma() {
             <Building2 className="size-4.5 text-principal" aria-hidden />
             Nueva comunidad
           </h2>
-          <NuevaComunidad />
+          <NuevaComunidad elegirRol />
         </section>
       </div>
+
+      <section id="invitacion" className="mt-8 scroll-mt-24">
+        <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold">
+          <Link2 className="size-4.5 text-principal" aria-hidden />
+          Invitación de vecinos{comunidad ? ` · ${comunidad.nombre}` : ""}
+        </h2>
+        {comunidad ? (
+          <>
+            <p className="mb-3 text-sm text-suave">
+              Envía este enlace a los vecinos de la comunidad activa para que se registren
+              ellos mismos.
+            </p>
+            <div className="max-w-2xl">
+              <InvitacionComunidad
+                comunidadId={comunidad.id}
+                nombreComunidad={comunidad.nombre}
+              />
+            </div>
+          </>
+        ) : (
+          <p className="rounded-2xl border border-borde bg-superficie px-4 py-8 text-center text-sm text-suave">
+            Crea una comunidad o entra en una para ver y enviar su invitación.
+          </p>
+        )}
+      </section>
 
       <section className="mt-8">
         <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold">

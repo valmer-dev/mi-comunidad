@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
-import { Building2, Loader2, LogIn } from "lucide-react";
+import { Building2, Loader2, LogIn, UserPlus } from "lucide-react";
 import { entrar, type EstadoEntrar } from "@/app/acciones/autenticacion";
 
 const ESTADO_INICIAL: EstadoEntrar = {};
@@ -64,11 +65,17 @@ export function FormularioEntrar({ destino = "/panel" }: { destino?: string }) {
         {pendiente ? "Entrando…" : "Entrar"}
       </button>
 
-      <p className="flex items-start gap-2 text-xs leading-relaxed text-suave">
-        <Building2 className="mt-0.5 size-4 shrink-0" aria-hidden />
-        El acceso es solo por invitación. Si no tienes cuenta, pídesela al
-        presidente o al secretario de la comunidad.
-      </p>
+      <div className="rounded-2xl border border-borde bg-hundido p-4">
+        <p className="flex items-start gap-2 text-sm leading-relaxed text-suave">
+          <Building2 className="mt-0.5 size-4 shrink-0" aria-hidden />
+          ¿Es tu primera vez? Regístrate con el enlace o el código de invitación que
+          te ha enviado tu comunidad.
+        </p>
+        <Link href="/unirse" className="boton boton-borde mt-3 w-full">
+          <UserPlus className="size-4" aria-hidden />
+          Tengo un código de invitación
+        </Link>
+      </div>
     </form>
   );
 }

@@ -6,7 +6,7 @@ import { crearComunidad, type EstadoPlataforma } from "@/app/acciones/plataforma
 
 const ESTADO_INICIAL: EstadoPlataforma = {};
 
-export function NuevaComunidad() {
+export function NuevaComunidad({ elegirRol = false }: { elegirRol?: boolean }) {
   const [estado, accion, pendiente] = useActionState(crearComunidad, ESTADO_INICIAL);
   const [casas, setCasas] = useState(0);
   const [pisos, setPisos] = useState(0);
@@ -100,6 +100,19 @@ export function NuevaComunidad() {
           : "Indica cuántas casas y pisos tiene la comunidad para generarlas automáticamente."}
       </p>
 
+      {elegirRol && (
+        <div>
+          <label htmlFor="rolCreador" className="etiqueta">
+            Tu papel en esta comunidad
+          </label>
+          <select id="rolCreador" name="rolCreador" className="campo" defaultValue="presidente">
+            <option value="presidente">Presidente</option>
+            <option value="administrador_fincas">Administrador de fincas</option>
+            <option value="vecino">Vecino</option>
+          </select>
+        </div>
+      )}
+
       {estado.error && (
         <p className="aviso aviso-error">
           {estado.error}
@@ -116,8 +129,9 @@ export function NuevaComunidad() {
       </button>
 
       <p className="text-xs leading-relaxed text-suave">
-        Quedarás como presidente de la comunidad. Podrás añadir vecinos y cambiar los
-        datos desde Ajustes.
+        {elegirRol
+          ? "Al crearla tendrás su enlace de invitación para enviarlo a los vecinos."
+          : "Quedarás como administrador de fincas de la comunidad. Al crearla tendrás su enlace de invitación para enviarlo a los vecinos."}
       </p>
     </form>
   );

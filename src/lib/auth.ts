@@ -56,6 +56,18 @@ export const obtenerContexto = cache(async () => {
 
   const listaRoles: RolSistema[] = roles ?? [];
 
+  // Comunidades a las que pertenece (para cambiar de una a otra) y si puede
+  // crear comunidades nuevas: el administrador de plataforma y quien es
+  // administrador de fincas en alguna comunidad.
+  const misComunidades = (miembros ?? []).map((fila) => ({
+    id: fila.comunidad_id,
+    nombre: fila.comunidades?.nombre ?? "Comunidad",
+    rol: fila.rol,
+  }));
+  const esAdministradorFincas = (miembros ?? []).some(
+    (fila) => fila.rol === "administrador_fincas",
+  );
+
   const miembro =
     (comunidadActiva
       ? miembros?.find((fila) => fila.comunidad_id === comunidadActiva)
@@ -79,6 +91,8 @@ export const obtenerContexto = cache(async () => {
       comunidad: null,
       roles: listaRoles,
       esAdminPlataforma,
+      misComunidades,
+      puedeCrearComunidades: esAdminPlataforma || esAdministradorFincas,
       permisos: esAdminPlataforma ? TODOS_LOS_PERMISOS : permisosDeRol(null, listaRoles),
     };
   }
@@ -96,6 +110,8 @@ export const obtenerContexto = cache(async () => {
     comunidad: comunidades ?? null,
     roles: listaRoles,
     esAdminPlataforma,
+    misComunidades,
+    puedeCrearComunidades: esAdminPlataforma || esAdministradorFincas,
     permisos,
   };
 });

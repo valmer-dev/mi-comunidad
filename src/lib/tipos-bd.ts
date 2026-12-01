@@ -954,6 +954,48 @@ export type Database = {
           },
         ]
       }
+      enlaces_invitacion: {
+        Row: {
+          actualizado_en: string
+          codigo: string
+          comunidad_id: string
+          creado_en: string
+          creado_por: string | null
+          esta_activo: boolean
+        }
+        Insert: {
+          actualizado_en?: string
+          codigo: string
+          comunidad_id: string
+          creado_en?: string
+          creado_por?: string | null
+          esta_activo?: boolean
+        }
+        Update: {
+          actualizado_en?: string
+          codigo?: string
+          comunidad_id?: string
+          creado_en?: string
+          creado_por?: string | null
+          esta_activo?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "enlaces_invitacion_comunidad_id_fkey"
+            columns: ["comunidad_id"]
+            isOneToOne: true
+            referencedRelation: "comunidades"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "enlaces_invitacion_creado_por_fkey"
+            columns: ["creado_por"]
+            isOneToOne: false
+            referencedRelation: "perfiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lecturas_anuncio: {
         Row: {
           anuncio_id: string
@@ -1857,6 +1899,37 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      datos_invitacion: {
+        Args: { p_codigo: string }
+        Returns: {
+          ciudad: string | null
+          comunidad_id: string
+          direccion: string | null
+          finca_codigo: string | null
+          finca_id: string | null
+          finca_numero: number | null
+          finca_tipo: string | null
+          nombre: string
+          personas: number | null
+        }[]
+      }
+      personas_en_vivienda: {
+        Args: { p_finca_id: string; p_excluir?: string }
+        Returns: number
+      }
+      renovar_codigo_invitacion: {
+        Args: { p_comunidad_id: string }
+        Returns: string
+      }
+      unirse_con_invitacion: {
+        Args: {
+          p_codigo: string
+          p_finca_id: string
+          p_usuario_id: string
+          p_nombre: string
+        }
+        Returns: Json
+      }
       comparte_comunidad: { Args: { p_usuario_id: string }; Returns: boolean }
       anular_derrama: {
         Args: { p_derrama_id: string }
