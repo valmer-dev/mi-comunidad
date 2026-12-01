@@ -11,6 +11,7 @@ import { CambiarContrasena } from "./CambiarContrasena";
 import { ComprobarActualizacion } from "./ComprobarActualizacion";
 import { CoeficientesFincas } from "./CoeficientesFincas";
 import { DatosContacto } from "./DatosContacto";
+import { MisDatos } from "./MisDatos";
 import { proveedorCorreo } from "@/lib/correo";
 import { ConfigurarFincas } from "./ConfigurarFincas";
 import { EditarComunidad } from "./EditarComunidad";
@@ -127,26 +128,6 @@ export default async function PaginaAjustes() {
           </h2>
           <dl className="mt-4 space-y-3 text-sm">
             <div className="flex justify-between gap-4">
-              <dt className="text-suave">Nombre</dt>
-              <dd className="text-right font-medium">
-                {[perfil?.nombre, perfil?.apellidos].filter(Boolean).join(" ") || "—"}
-              </dd>
-            </div>
-            <div className="flex justify-between gap-4">
-              <dt className="text-suave">Correo</dt>
-              <dd className="text-right font-medium">
-                {perfil?.correo && !esCorreoInterno(perfil.correo)
-                  ? perfil.correo
-                  : "No indicado"}
-              </dd>
-            </div>
-            <div className="flex justify-between gap-4">
-              <dt className="text-suave">Teléfono</dt>
-              <dd className="text-right font-medium">
-                {formatearTelefono(perfil?.telefono)}
-              </dd>
-            </div>
-            <div className="flex justify-between gap-4">
               <dt className="text-suave">Rol</dt>
               <dd className="text-right font-medium">
                 {etiquetaRolPersona(miembro.rol, esAdminPlataforma, roles)}
@@ -161,6 +142,12 @@ export default async function PaginaAjustes() {
               </div>
             )}
           </dl>
+
+          <MisDatos
+            nombre={perfil?.nombre ?? ""}
+            apellidos={perfil?.apellidos ?? ""}
+            telefono={perfil?.telefono ? formatearTelefono(perfil.telefono) : ""}
+          />
 
           <DatosContacto
             correo={perfil?.correo && !esCorreoInterno(perfil.correo) ? perfil.correo : ""}
