@@ -6,6 +6,14 @@ const FORMATO_IMPORTE = new Intl.NumberFormat("es-ES", {
   currency: "EUR",
   maximumFractionDigits: 0,
 });
+const FORMATO_MILES = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 1 });
+
+// En móvil cada columna mide unos 40 px: "1.234 €" no cabe, así que se
+// abrevia a "1,2k €". Las cifras por debajo de mil se muestran completas.
+function importeCorto(total: number) {
+  if (total < 1000) return FORMATO_IMPORTE.format(total);
+  return `${FORMATO_MILES.format(total / 1000)}k €`;
+}
 
 export function ResumenMensual({
   anio,
@@ -28,8 +36,14 @@ export function ResumenMensual({
 
           return (
             <div key={indice} className="flex flex-1 flex-col items-center gap-1.5">
-              <span className="hidden h-4 text-[11px] font-medium tabular-nums text-suave sm:block">
-                {total > 0 ? FORMATO_IMPORTE.format(total) : ""}
+              <span
+                className="h-4 whitespace-nowrap text-[11px] font-medium tabular-nums text-suave"
+                aria-hidden="true"
+              >
+                <span className="sm:hidden">{total > 0 ? importeCorto(total) : ""}</span>
+                <span className="hidden sm:inline">
+                  {total > 0 ? FORMATO_IMPORTE.format(total) : ""}
+                </span>
               </span>
               <div
                 className="flex h-40 w-full items-end rounded-lg bg-hundido"
