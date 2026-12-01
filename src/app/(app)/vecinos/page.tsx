@@ -112,7 +112,7 @@ export default async function PaginaVecinos() {
             Comparte el enlace de la comunidad: cada vecino elige su vivienda y se
             registra solo.
           </p>
-          <div className="max-w-2xl">
+          <div className="min-w-0 max-w-2xl">
             <InvitacionComunidad comunidadId={comunidad.id} nombreComunidad={comunidad.nombre} />
           </div>
         </section>
