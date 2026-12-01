@@ -37,7 +37,7 @@ export const TODOS_LOS_PERMISOS: PermisosRol = {
  */
 export const PERMISOS_POR_DEFECTO: Record<RolMiembro, PermisosRol> = {
   presidente: TODOS_LOS_PERMISOS,
-  vicepresidente: { ...TODOS_LOS_PERMISOS, edita_finanzas: false },
+  vicepresidente: TODOS_LOS_PERMISOS,
   secretario: {
     ...SIN_PERMISOS,
     administra_comunidad: true,
@@ -94,7 +94,8 @@ export function puedeVerFinanzas(permisos: PermisosRol | null | undefined) {
 /**
  * Editar la parte economica: gastos, cuota, recibos, presupuestos, derramas y
  * proveedores. Se configura por rol en la tabla roles; por defecto lo tienen el
- * presidente, el administrador de fincas y el administrador de plataforma.
+ * presidente, el vicepresidente, el administrador de fincas y el administrador
+ * de plataforma.
  */
 export function puedeEditarFinanzas(permisos: PermisosRol | null | undefined) {
   return Boolean(permisos?.edita_finanzas);

@@ -13,6 +13,7 @@ import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { formatoFechaCorta, formatoMoneda, nombreMes } from "@/lib/utilidades";
 import { CabeceraPagina } from "@/components/ui/CabeceraPagina";
 import { FormularioMovimiento } from "./FormularioMovimiento";
+import { FilaGasto } from "./FilaGasto";
 import { NuevoGasto } from "./NuevoGasto";
 import { COLUMNAS_RECIBO, normalizarRecibos } from "./recibos/datos";
 import { ResumenMensual } from "./ResumenMensual";
@@ -65,6 +66,10 @@ export default async function PaginaFinanzas() {
   const mapaProveedores = new Map((proveedores ?? []).map((p) => [p.id, p.nombre]));
 
   const listaGastos = gastos ?? [];
+  const opcionesProveedor = (proveedores ?? []).map((p) => ({
+    id: p.id,
+    nombre: p.categoria ? `${p.nombre} (${p.categoria})` : p.nombre,
+  }));
 
   // Enlaces a las facturas de los gastos que se muestran.
   const enlacesFactura = new Map<string, string>();
@@ -150,10 +155,7 @@ export default async function PaginaFinanzas() {
         descripcion={`Gastos de la comunidad · Ejercicio ${ejercicio}`}
         accion={editaFinanzas ? <NuevoGasto
               categorias={categorias ?? []}
-              proveedores={(proveedores ?? []).map((p) => ({
-                id: p.id,
-                nombre: p.categoria ? `${p.nombre} (${p.categoria})` : p.nombre,
-              }))}
+              proveedores={opcionesProveedor}
               facturas={facturas ?? []}
             /> : undefined}
       />
@@ -381,7 +383,7 @@ export default async function PaginaFinanzas() {
           Últimos gastos ({listaGastos.length})
         </h2>
         {listaGastos.length > 0 ? (
-          <div className="overflow-hidden rounded-2xl border border-borde bg-superficie">
+          <div className="overflow-x-auto rounded-2xl border border-borde bg-superficie">
             <table className="w-full text-sm">
               <thead className="bg-hundido text-left text-xs uppercase tracking-wider text-suave">
                 <tr>
@@ -389,14 +391,28 @@ export default async function PaginaFinanzas() {
                   <th className="hidden px-4 py-2.5 font-semibold sm:table-cell">Categoría</th>
                   <th className="px-4 py-2.5 font-semibold">Fecha</th>
                   <th className="px-4 py-2.5 text-right font-semibold">Importe</th>
+                  {editaFinanzas && (
+                    <th className="px-4 py-2.5 text-right font-semibold">
+                      <span className="sr-only">Acciones</span>
+                    </th>
+                  )}
                 </tr>
               </thead>
               <tbody className="divide-y divide-borde">
                 {listaGastos.slice(0, 24).map((gasto) => (
-                  <tr key={gasto.id}>
-                    <td className="px-4 py-2.5">
-                      <p className="font-medium">{gasto.concepto}</p>
-                      {(gasto.proveedor_id || gasto.factura_documento_id) && (
+                  <FilaGasto
+                    key={gasto.id}
+                    gasto={gasto}
+                    puedeEditar={editaFinanzas}
+                    columnas={editaFinanzas ? 5 : 4}
+                    categoria={gasto.categoria_id ? mapaCategorias.get(gasto.categoria_id) ?? "—" : "—"}
+                    fecha={formatoFechaCorta(gasto.fecha)}
+                    importe={formatoMoneda(gasto.total)}
+                    categorias={categorias ?? []}
+                    proveedores={opcionesProveedor}
+                    facturas={facturas ?? []}
+                    detalle={
+                      (gasto.proveedor_id || gasto.factura_documento_id) && (
                         <p className="text-xs text-suave">
                           {gasto.proveedor_id && mapaProveedores.has(gasto.proveedor_id) && (
                             <Link href={`/servicios#servicio-${gasto.proveedor_id}`} className="hover:underline">
@@ -415,16 +431,9 @@ export default async function PaginaFinanzas() {
                             </a>
                           )}
                         </p>
-                      )}
-                    </td>
-                    <td className="hidden px-4 py-2.5 text-suave sm:table-cell">
-                      {gasto.categoria_id ? mapaCategorias.get(gasto.categoria_id) ?? "—" : "—"}
-                    </td>
-                    <td className="px-4 py-2.5 text-suave">{formatoFechaCorta(gasto.fecha)}</td>
-                    <td className="px-4 py-2.5 text-right tabular-nums">
-                      {formatoMoneda(gasto.total)}
-                    </td>
-                  </tr>
+                      )
+                    }
+                  />
                 ))}
               </tbody>
             </table>
