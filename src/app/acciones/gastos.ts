@@ -60,9 +60,100 @@ export async function crearGasto(
     return { error: "No se pudo registrar el gasto." };
   }
 
+  refrescarGastos();
+  return { ok: true };
+}
+
+function refrescarGastos() {
   revalidatePath("/finanzas");
+  revalidatePath("/finanzas/presupuesto");
   revalidatePath("/servicios");
   revalidatePath("/panel");
+}
+
+/**
+ * Corrige un gasto ya registrado. Lo pueden hacer los roles con permiso para
+ * editar finanzas; la politica gastos_escritura lo vuelve a comprobar.
+ */
+export async function actualizarGasto(
+  _estado: EstadoGasto,
+  datos: FormData,
+): Promise<EstadoGasto> {
+  const { permisos, comunidad } = await requerirContexto();
+  if (!puedeEditarFinanzas(permisos)) {
+    return { error: "No tienes permiso para editar gastos." };
+  }
+
+  const id = z.uuid().safeParse(datos.get("id"));
+  if (!id.success) return { error: "Gasto no válido." };
+
+  const resultado = esquema.safeParse({
+    concepto: datos.get("concepto"),
+    fecha: datos.get("fecha"),
+    importe: datos.get("importe"),
+    categoriaId: datos.get("categoriaId") || "",
+    proveedorId: datos.get("proveedorId") || "",
+    facturaDocumentoId: datos.get("facturaDocumentoId") || "",
+  });
+  if (!resultado.success) {
+    return { error: resultado.error.issues[0]?.message ?? "Revisa los datos." };
+  }
+
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase
+    .from("gastos")
+    .update({
+      concepto: resultado.data.concepto,
+      fecha: resultado.data.fecha,
+      base_imponible: resultado.data.importe,
+      iva: 0,
+      total: resultado.data.importe,
+      categoria_id: resultado.data.categoriaId || null,
+      proveedor_id: resultado.data.proveedorId || null,
+      factura_documento_id: resultado.data.facturaDocumentoId || null,
+    })
+    .eq("id", id.data)
+    .eq("comunidad_id", comunidad.id)
+    .select("id");
+
+  if (error) {
+    if (error.code === "22023") return { error: `${error.message}.` };
+    return { error: "No se pudo guardar el gasto." };
+  }
+  if (!data?.length) return { error: "No tienes permiso para editar este gasto." };
+
+  refrescarGastos();
+  return { ok: true };
+}
+
+/**
+ * Elimina un gasto. Si estaba enlazado a una incidencia, la incidencia se
+ * queda sin gasto (on delete set null).
+ */
+export async function eliminarGasto(
+  _estado: EstadoGasto,
+  datos: FormData,
+): Promise<EstadoGasto> {
+  const { permisos, comunidad } = await requerirContexto();
+  if (!puedeEditarFinanzas(permisos)) {
+    return { error: "No tienes permiso para eliminar gastos." };
+  }
+
+  const id = z.uuid().safeParse(datos.get("id"));
+  if (!id.success) return { error: "Gasto no válido." };
+
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase
+    .from("gastos")
+    .delete()
+    .eq("id", id.data)
+    .eq("comunidad_id", comunidad.id)
+    .select("id");
+
+  if (error) return { error: "No se pudo eliminar el gasto." };
+  if (!data?.length) return { error: "No tienes permiso para eliminar este gasto." };
+
+  refrescarGastos();
   return { ok: true };
 }
 
