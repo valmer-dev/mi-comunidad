@@ -6,7 +6,9 @@ import {
   CalendarDays,
   CheckCircle2,
   ChevronRight,
+  Building2,
   Clock,
+  Link2,
   Megaphone,
   PiggyBank,
   Pin,
@@ -22,6 +24,7 @@ import { cargarTesoreria } from "@/lib/datos-tesoreria";
 import {
   esAdministrador,
   puedeEditarFinanzas,
+  puedeGestionarVecinos,
   puedeGestionarIncidencias,
   puedeVerFinanzas,
 } from "@/lib/permisos";
@@ -47,7 +50,8 @@ type Supabase = Awaited<ReturnType<typeof crearClienteServidor>>;
  *   vence en el calendario, la próxima junta y el tablón.
  */
 export default async function PaginaPanel() {
-  const { usuario, perfil, comunidad, permisos } = await requerirContexto();
+  const { usuario, perfil, comunidad, permisos, misComunidades, puedeCrearComunidades } =
+    await requerirContexto();
   const supabase = await crearClienteServidor();
   const hoy = hoyISO();
 
@@ -134,6 +138,24 @@ export default async function PaginaPanel() {
               <Megaphone className="size-4" aria-hidden />
               Ver tablón
             </Link>
+            {puedeGestionarVecinos(permisos) && (
+              <Link
+                href="/vecinos#invitacion"
+                className="boton bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25"
+              >
+                <Link2 className="size-4" aria-hidden />
+                Invitar vecinos
+              </Link>
+            )}
+            {(puedeCrearComunidades || misComunidades.length > 1) && (
+              <Link
+                href="/comunidades"
+                className="boton bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25"
+              >
+                <Building2 className="size-4" aria-hidden />
+                {puedeCrearComunidades ? "Crear comunidad" : "Mis comunidades"}
+              </Link>
+            )}
           </div>
         </div>
       </section>

@@ -72,7 +72,7 @@ export default async function PaginaEntrar({
         <div className="w-full max-w-md rounded-3xl border border-borde bg-superficie p-6 shadow-flotante sm:p-8 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
           <h2 className="text-2xl font-semibold tracking-tight">Accede a tu cuenta</h2>
           <p className="mt-1.5 text-[15px] text-suave">
-            Usa tu teléfono o tu correo y la contraseña que te dio la comunidad.
+            Usa tu teléfono o tu correo y tu contraseña.
           </p>
           <div className="mt-7">
             <FormularioEntrar destino={destinoFinal} />

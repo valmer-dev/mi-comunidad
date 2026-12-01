@@ -1,4 +1,4 @@
-import { Mail, Phone, Users } from "lucide-react";
+import { Link2, Mail, Phone, Users } from "lucide-react";
 import { requerirContexto } from "@/lib/auth";
 import { puedeGestionarVecinos, etiquetaRolPersona } from "@/lib/permisos";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
@@ -6,6 +6,7 @@ import { iniciales } from "@/lib/utilidades";
 import { esCorreoInterno, formatearTelefono } from "@/lib/telefono";
 import { CabeceraPagina, EstadoVacio } from "@/components/ui/CabeceraPagina";
 import { EtiquetaEstado } from "@/components/ui/EtiquetaEstado";
+import { InvitacionComunidad } from "@/components/comunidades/InvitacionComunidad";
 import { NuevoVecino } from "./NuevoVecino";
 
 export const metadata = { title: "Vecinos" };
@@ -100,6 +101,22 @@ export default async function PaginaVecinos() {
           ) : undefined
         }
       />
+
+      {admin && (
+        <section id="invitacion" className="mb-6 scroll-mt-24">
+          <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold">
+            <Link2 className="size-4.5 text-principal" aria-hidden />
+            Invitar a los vecinos
+          </h2>
+          <p className="mb-3 text-sm text-suave">
+            Comparte el enlace de la comunidad: cada vecino elige su vivienda y se
+            registra solo.
+          </p>
+          <div className="max-w-2xl">
+            <InvitacionComunidad comunidadId={comunidad.id} nombreComunidad={comunidad.nombre} />
+          </div>
+        </section>
+      )}
 
       {admin && sinTitular > 0 && (
         <p className="mb-4 rounded-xl bg-hundido px-4 py-3 text-sm text-suave">
