@@ -45,7 +45,8 @@ type Supabase = Awaited<ReturnType<typeof crearClienteServidor>>;
 
 /**
  * Panel de inicio. Muestra lo más importante para cada persona:
- * - Vecino: su cuenta (recibos), la próxima junta, sus incidencias y el tablón.
+ * - Vecino: el saldo en cuenta (si puede ver las finanzas), su cuenta
+ *   (recibos), la próxima junta, sus incidencias y el tablón.
  * - Junta y administrador de fincas: cifras de tesorería y cobros, lo que
  *   vence en el calendario, la próxima junta y el tablón.
  */
@@ -74,10 +75,12 @@ export default async function PaginaPanel() {
 
   const idsMisFincas = misFincas.map((finca) => finca.id);
 
-  const [miCuenta, sinVoto, gestion] = await Promise.all([
+  const [miCuenta, sinVoto, gestion, tesoreriaVecino] = await Promise.all([
     cargarMiCuenta(supabase, idsMisFincas, hoy),
     viviendasSinVoto(supabase, proximaJunta, idsMisFincas),
     gestor ? cargarGestion(supabase, comunidad, hoy, verFinanzas) : Promise.resolve(null),
+    // Los vecinos con permiso para ver las finanzas tambien ven el saldo.
+    !gestor && verFinanzas ? cargarTesoreria(supabase, comunidad) : Promise.resolve(null),
   ]);
 
   const fechaHoy = new Intl.DateTimeFormat("es-ES", {
@@ -234,6 +237,18 @@ export default async function PaginaPanel() {
         </>
       ) : (
         <>
+          {tesoreriaVecino && (
+            <section aria-label="Resumen de la comunidad" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <Indicador
+                etiqueta="Saldo en cuenta"
+                valor={formatoMoneda(tesoreriaVecino.saldo)}
+                detalle="Según los movimientos registrados"
+                icono={Wallet}
+                href="/finanzas"
+                tono="bg-exito-claro text-exito"
+              />
+            </section>
+          )}
           <div className={cn("grid gap-5", tarjetaCuenta && "md:grid-cols-2")}>
             {tarjetaCuenta}
             {tarjetaJunta}
