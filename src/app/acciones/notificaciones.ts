@@ -102,10 +102,18 @@ export async function guardarContacto(
   if (!resultado.success) return { error: resultado.error.issues[0]?.message ?? "Revisa los datos." };
 
   const supabase = await crearClienteServidor();
+  const { data: actual } = await supabase
+    .from("perfiles")
+    .select("correo")
+    .eq("id", usuario.id)
+    .maybeSingle();
+  // Sin correo real se conserva el interno del telefono (es con el que se entra).
+  const correoInterno = esCorreoInterno(actual?.correo) ? actual?.correo : null;
+
   const { error } = await supabase
     .from("perfiles")
     .update({
-      correo: resultado.data.correo || null,
+      correo: resultado.data.correo || correoInterno || null,
       domicilio_notificaciones: resultado.data.domicilio || null,
       avisos_correo: resultado.data.avisos,
     })
