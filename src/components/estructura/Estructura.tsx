@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { Bell, Building2 } from "lucide-react";
+import { Bell } from "lucide-react";
 import { BarraLateral } from "./BarraLateral";
 import { NavegacionMovil } from "./NavegacionMovil";
 import { iniciales } from "@/lib/utilidades";
+import { LogoSimbolo } from "@/components/estructura/LogoSimbolo";
 
 type Props = {
   children: React.ReactNode;
@@ -42,9 +43,7 @@ export function Estructura({
           style={{ paddingTop: "calc(0.75rem + env(safe-area-inset-top))" }}
         >
           <Link href="/panel" className="flex min-w-0 items-center gap-2.5">
-            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-marca to-marca-oscuro text-white shadow-suave">
-              <Building2 className="size-4.5" aria-hidden />
-            </span>
+            <LogoSimbolo className="size-9 shrink-0 rounded-[22%] shadow-suave" />
             <span className="min-w-0">
               <span className="block truncate font-titulo text-[15px] font-semibold leading-tight">
                 {nombreComunidad}

@@ -4,6 +4,7 @@ import { Building2, Users, Wallet, Wrench } from "lucide-react";
 import { obtenerUsuarioActual } from "@/lib/auth";
 import { destinoSeguro } from "@/lib/utilidades";
 import { FormularioEntrar } from "./FormularioEntrar";
+import { LogoSimbolo } from "@/components/estructura/LogoSimbolo";
 
 export const metadata: Metadata = { title: "Entrar" };
 
@@ -35,9 +36,7 @@ export default async function PaginaEntrar({
 
         <div className="relative">
           <div className="flex items-center gap-3">
-            <span className="grid size-11 place-items-center rounded-2xl bg-white/15">
-              <Building2 className="size-6" aria-hidden />
-            </span>
+            <LogoSimbolo className="size-11 shrink-0 rounded-[22%] ring-2 ring-white/25" />
             <span className="font-titulo text-lg font-semibold tracking-tight">Mi Comunidad</span>
           </div>
 

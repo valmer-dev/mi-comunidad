@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Building2 } from "lucide-react";
 import { obtenerContexto } from "@/lib/auth";
 import {
   esAdministrador,
@@ -11,6 +10,7 @@ import { Estructura } from "@/components/estructura/Estructura";
 import { AvisoPrivacidad } from "@/components/privacidad/AvisoPrivacidad";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
 import { iniciales } from "@/lib/utilidades";
+import { LogoSimbolo } from "@/components/estructura/LogoSimbolo";
 
 export default async function LayoutApp({
   children,
@@ -34,9 +34,7 @@ export default async function LayoutApp({
         >
           <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3">
             <Link href="/plataforma" className="flex items-center gap-2.5">
-              <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-marca to-marca-oscuro text-white">
-                <Building2 className="size-4.5" aria-hidden />
-              </span>
+              <LogoSimbolo className="size-9 shrink-0" />
               <span className="text-sm font-bold">Mi Comunidad · Plataforma</span>
             </Link>
             <span className="grid size-9 place-items-center rounded-full bg-principal-claro text-xs font-bold text-principal-oscuro">
