@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Building2 } from "lucide-react";
+import { LogoSimbolo } from "@/components/estructura/LogoSimbolo";
 
 /** Marco de las páginas públicas de invitación, con el mismo estilo que Entrar. */
 export function MarcoUnirse({
@@ -16,9 +16,7 @@ export function MarcoUnirse({
       <header className="bg-gradient-to-br from-marca to-marca-oscuro px-4 pb-16 pt-[calc(1.5rem+env(safe-area-inset-top))] text-white">
         <div className="mx-auto w-full max-w-lg">
           <Link href="/entrar" className="inline-flex items-center gap-2.5">
-            <span className="grid size-10 place-items-center rounded-2xl bg-white/15">
-              <Building2 className="size-5" aria-hidden />
-            </span>
+            <LogoSimbolo className="size-10 shrink-0 rounded-[22%] ring-2 ring-white/25" />
             <span className="font-titulo text-lg font-semibold tracking-tight">Mi Comunidad</span>
           </Link>
           <h1 className="mt-6 text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">

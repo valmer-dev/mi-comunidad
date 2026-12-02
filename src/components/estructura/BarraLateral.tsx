@@ -4,7 +4,6 @@ import Link from "next/link";
 import {
   Bell,
   Briefcase,
-  Building2,
   CalendarClock,
   FolderOpen,
   Gavel,
@@ -20,6 +19,7 @@ import {
 import { cerrarSesion } from "@/app/acciones/autenticacion";
 import { iniciales } from "@/lib/utilidades";
 import { EnlaceLateral } from "./EnlaceLateral";
+import { LogoSimbolo } from "@/components/estructura/LogoSimbolo";
 
 type Props = {
   nombreComunidad: string;
@@ -67,9 +67,7 @@ export function BarraLateral({
   return (
     <aside className="no-imprimir sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-borde bg-superficie px-3 py-6 lg:flex">
       <Link href="/panel" className="flex items-center gap-3 px-3">
-        <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-marca to-marca-oscuro text-white shadow-elevada">
-          <Building2 className="size-5" aria-hidden />
-        </span>
+        <LogoSimbolo className="size-10 shrink-0 rounded-[22%] shadow-elevada" />
         <span className="min-w-0">
           <span className="block font-titulo text-[15px] font-semibold leading-tight text-tinta">
             Mi Comunidad
