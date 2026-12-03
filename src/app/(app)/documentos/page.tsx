@@ -148,41 +148,51 @@ export default async function PaginaDocumentos() {
                     return (
                       <li
                         key={documento.id}
-                        className="flex flex-wrap items-center gap-3 rounded-xl border border-borde bg-superficie px-4 py-3"
+                        className="flex flex-col gap-3 rounded-xl border border-borde bg-superficie px-4 py-3 sm:flex-row sm:items-center"
                       >
-                        <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-principal/10 text-principal">
-                          <FileText className="size-4" aria-hidden />
-                        </span>
+                        {/* En móvil el nombre ocupa todo el ancho y los botones
+                            pasan debajo, para que se lea completo. */}
+                        <div className="flex min-w-0 flex-1 items-start gap-3 sm:items-center">
+                          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-principal/10 text-principal">
+                            <FileText className="size-4" aria-hidden />
+                          </span>
 
-                        <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-semibold">{documento.nombre}</p>
-                          <p className="truncate text-xs text-suave">
-                            {documento.descripcion ? `${documento.descripcion} · ` : ""}
-                            {detalles}
-                          </p>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-sm font-semibold break-words">
+                              {documento.nombre}
+                            </p>
+                            {documento.descripcion && (
+                              <p className="text-xs break-words text-suave">
+                                {documento.descripcion}
+                              </p>
+                            )}
+                            <p className="text-xs text-suave">{detalles}</p>
+                          </div>
                         </div>
 
-                        {enlace && (
-                          <a
-                            href={enlace}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="boton boton-borde"
-                          >
-                            <Download className="size-4" aria-hidden />
-                            Ver PDF
-                          </a>
-                        )}
+                        <div className="flex shrink-0 flex-wrap items-center gap-2 pl-12 sm:pl-0">
+                          {enlace && (
+                            <a
+                              href={enlace}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="boton boton-borde"
+                            >
+                              <Download className="size-4" aria-hidden />
+                              Ver PDF
+                            </a>
+                          )}
 
-                        {puedeGestionar && (
-                          <BotonEliminar
-                            accion={eliminarDocumento}
-                            id={documento.id}
-                            etiqueta="Eliminar"
-                            titulo="Eliminar documento"
-                            mensaje={`¿Eliminar «${documento.nombre}»? El PDF también se borrará del almacenamiento.`}
-                          />
-                        )}
+                          {puedeGestionar && (
+                            <BotonEliminar
+                              accion={eliminarDocumento}
+                              id={documento.id}
+                              etiqueta="Eliminar"
+                              titulo="Eliminar documento"
+                              mensaje={`¿Eliminar «${documento.nombre}»? El PDF también se borrará del almacenamiento.`}
+                            />
+                          )}
+                        </div>
                       </li>
                     );
                   })}
