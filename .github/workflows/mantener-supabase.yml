@@ -14,8 +14,10 @@ jobs:
     steps:
       - name: Consultar la API de Supabase
         env:
-          URL_SUPABASE: ${{ secrets.SUPABASE_URL }}
-          CLAVE_ANONIMA: ${{ secrets.SUPABASE_ANON_KEY }}
+          # La URL y la clave publicable no son secretas (van en el navegador de
+          # cada vecino), asi que sirven de valor por defecto si no hay secrets.
+          URL_SUPABASE: ${{ secrets.SUPABASE_URL || 'https://gopgqzvecyumgkbilzlr.supabase.co' }}
+          CLAVE_ANONIMA: ${{ secrets.SUPABASE_ANON_KEY || 'sb_publishable_LEXt-I7jpVI6RhjgfmZiIw_91khHoCE' }}
         run: |
           if [ -z "$URL_SUPABASE" ] || [ -z "$CLAVE_ANONIMA" ]; then
             echo "::error::Faltan los secrets SUPABASE_URL y/o SUPABASE_ANON_KEY en Settings > Secrets and variables > Actions."
