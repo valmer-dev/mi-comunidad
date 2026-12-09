@@ -75,13 +75,14 @@ export default async function PaginaPanel() {
 
   const idsMisFincas = misFincas.map((finca) => finca.id);
 
-  const [miCuenta, sinVoto, gestion, saldo] = await Promise.all([
+  const [miCuenta, sinVoto, gestion, saldo, fechaSaldo] = await Promise.all([
     cargarMiCuenta(supabase, idsMisFincas, hoy),
     viviendasSinVoto(supabase, proximaJunta, idsMisFincas),
     gestor ? cargarGestion(supabase, comunidad, hoy, verFinanzas) : Promise.resolve(null),
     // Todos los roles ven el saldo en cuenta. Quien ve las finanzas lo calcula
     // con el detalle; el resto lo pide ya sumado a saldo_en_cuenta.
     gestor && verFinanzas ? Promise.resolve(null) : cargarSaldo(supabase, comunidad, verFinanzas),
+    cargarFechaSaldo(supabase, comunidad.id),
   ]);
 
   const fechaHoy = new Intl.DateTimeFormat("es-ES", {
@@ -168,7 +169,11 @@ export default async function PaginaPanel() {
         <>
           <section aria-label="Resumen de la comunidad" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {(gestion.tesoreria || saldo !== null) && (
-              <IndicadorSaldo saldo={gestion.tesoreria?.saldo ?? saldo ?? 0} enlace={verFinanzas} />
+              <IndicadorSaldo
+                saldo={gestion.tesoreria?.saldo ?? saldo ?? 0}
+                fecha={fechaSaldo}
+                enlace={verFinanzas}
+              />
             )}
             <Indicador
               etiqueta="Pendiente de cobro"
@@ -233,7 +238,7 @@ export default async function PaginaPanel() {
         <>
           {saldo !== null && (
             <section aria-label="Resumen de la comunidad" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <IndicadorSaldo saldo={saldo} enlace={verFinanzas} />
+              <IndicadorSaldo saldo={saldo} fecha={fechaSaldo} enlace={verFinanzas} />
             </section>
           )}
           <div className={cn("grid gap-5", tarjetaCuenta && "md:grid-cols-2")}>
@@ -389,17 +394,36 @@ async function cargarSaldo(
   return Number(data);
 }
 
+/**
+ * Fecha a la que corresponde el saldo: la del último cobro, ingreso o gasto
+ * registrado (o la del saldo inicial si aún no hay ninguno). Si falla, la
+ * tarjeta muestra el texto genérico.
+ */
+async function cargarFechaSaldo(supabase: Supabase, comunidadId: string): Promise<string | null> {
+  const { data, error } = await supabase.rpc("saldo_en_cuenta_fecha", { p_comunidad_id: comunidadId });
+  if (error || !data) return null;
+  return data;
+}
+
 // ---------------------------------------------------------------------------
 // Tarjetas
 // ---------------------------------------------------------------------------
 
 /** Tarjeta "Saldo en cuenta". Solo enlaza a Finanzas si la persona puede verlas. */
-function IndicadorSaldo({ saldo, enlace }: { saldo: number; enlace: boolean }) {
+function IndicadorSaldo({
+  saldo,
+  fecha,
+  enlace,
+}: {
+  saldo: number;
+  fecha: string | null;
+  enlace: boolean;
+}) {
   return (
     <Indicador
       etiqueta="Saldo en cuenta"
       valor={formatoMoneda(saldo)}
-      detalle="Según los movimientos registrados"
+      detalle={fecha ? `A ${formatoFecha(fecha)}` : "Según los movimientos registrados"}
       icono={Landmark}
       href={enlace ? "/finanzas" : undefined}
       tono="bg-exito-claro text-exito"

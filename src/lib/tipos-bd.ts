@@ -2010,6 +2010,10 @@ export type Database = {
       }
       puede_ver_finanzas: { Args: { p_comunidad_id: string }; Returns: boolean }
       saldo_en_cuenta: { Args: { p_comunidad_id: string }; Returns: number | null }
+      saldo_en_cuenta_fecha: {
+        Args: { p_comunidad_id: string }
+        Returns: string | null
+      }
       tiene_rol: {
         Args: {
           p_comunidad_id: string
