@@ -7,24 +7,34 @@
  */
 :root {
   color-scheme: light;
-  --fondo: #f4f7f6;
-  --superficie: #ffffff;
-  --hundido: #eef3f2;
+  --fondo: #e3efee;
+  /* Cristal: las superficies dejan pasar el fondo de color que hay detras. */
+  --superficie: rgb(255 255 255 / 0.68);
+  --hundido: rgb(15 70 70 / 0.065);
   --tinta: #0f172a;
-  --suave: #4f5d6b;
-  --borde: #e1e8e6;
-  --borde-fuerte: #cbd6d3;
-  --principal: #0f766e;
+  --suave: #435160;
+  --borde: rgb(15 60 60 / 0.12);
+  --borde-fuerte: rgb(15 60 60 / 0.26);
+  --cristal: rgb(255 255 255 / 0.58);
+  --cristal-barra: rgb(255 255 255 / 0.74);
+  --cristal-denso: rgb(248 252 252 / 0.86);
+  --filo: rgb(255 255 255 / 0.75);
+  --brillo: rgb(255 255 255 / 0.95);
+  --halo-1: #9ce5d9;
+  --halo-2: #bddaf9;
+  --halo-3: #ffdcc0;
+  --halo-4: #c2ebda;
+  --principal: #0d6962;
   --principal-oscuro: #115e59;
   --principal-claro: #ccfbf1;
   --sobre-principal: #ffffff;
-  --acento: #c2410c;
+  --acento: #b03a0a;
   --acento-claro: #ffedd5;
-  --peligro: #b91c1c;
+  --peligro: #ab1919;
   --peligro-claro: #fee2e2;
-  --exito: #047857;
+  --exito: #046a4e;
   --exito-claro: #d1fae5;
-  --atencion: #a16207;
+  --atencion: #854d0e;
   --atencion-claro: #fef3c7;
   --info: #1d4ed8;
   --info-claro: #dbeafe;
@@ -36,20 +46,29 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --fondo: #0a1113;
-    --superficie: #121b1e;
-    --hundido: #0e1719;
+    --fondo: #071012;
+    --superficie: rgb(170 210 210 / 0.075);
+    --hundido: rgb(190 225 225 / 0.07);
     --tinta: #e7eeed;
-    --suave: #9aa9ae;
-    --borde: #223033;
-    --borde-fuerte: #31443f;
+    --suave: #aebbc0;
+    --borde: rgb(200 230 230 / 0.13);
+    --borde-fuerte: rgb(200 230 230 / 0.26);
+    --cristal: rgb(28 46 50 / 0.58);
+    --cristal-barra: rgb(22 38 42 / 0.72);
+    --cristal-denso: rgb(18 31 35 / 0.88);
+    --filo: rgb(210 240 240 / 0.16);
+    --brillo: rgb(255 255 255 / 0.2);
+    --halo-1: #083d3a;
+    --halo-2: #122a50;
+    --halo-3: #40200c;
+    --halo-4: #09352f;
     --principal: #2dd4bf;
     --principal-oscuro: #5eead4;
     --principal-claro: #123c39;
     --sobre-principal: #042f2e;
     --acento: #fb923c;
     --acento-claro: #3d1f0d;
-    --peligro: #f87171;
+    --peligro: #fb8b8b;
     --peligro-claro: #3b1416;
     --exito: #34d399;
     --exito-claro: #0d3327;
@@ -60,6 +79,42 @@
     --neutro: #a8b4bf;
     --neutro-claro: #1c272b;
     --sombra: 0 0 0;
+  }
+}
+
+/*
+ * Quien pide menos transparencia o mas contraste en su dispositivo (y los
+ * navegadores sin desenfoque) ve las mismas pantallas con superficies lisas.
+ */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root {
+    --superficie: #ffffff;
+    --cristal: #ffffff;
+    --cristal-barra: #ffffff;
+    --cristal-denso: #ffffff;
+    --filo: #cbd6d3;
+    --halo-1: transparent;
+    --halo-2: transparent;
+    --halo-3: transparent;
+    --halo-4: transparent;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark),
+  (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --superficie: #121b1e;
+    --cristal: #121b1e;
+    --cristal-barra: #121b1e;
+    --cristal-denso: #121b1e;
+    --filo: #31443f;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --cristal: var(--cristal-denso);
+    --cristal-barra: var(--cristal-denso);
   }
 }
 
@@ -93,6 +148,8 @@
   --font-sans: var(--font-texto);
   --font-titulo: var(--font-titulos);
   --shadow-suave: 0 1px 2px rgb(var(--sombra) / 0.04), 0 1px 3px rgb(var(--sombra) / 0.06);
+  --shadow-cristal: inset 0 1px 0 var(--brillo), 0 1px 2px rgb(var(--sombra) / 0.05), 0 12px 28px -14px rgb(var(--sombra) / 0.28);
+  --shadow-cristal-alta: inset 0 1px 0 var(--brillo), 0 2px 6px rgb(var(--sombra) / 0.07), 0 24px 44px -18px rgb(var(--sombra) / 0.42);
   --shadow-elevada: 0 4px 12px -2px rgb(var(--sombra) / 0.08), 0 2px 4px -2px rgb(var(--sombra) / 0.06);
   --shadow-flotante: 0 16px 40px -12px rgb(var(--sombra) / 0.25), 0 4px 12px -4px rgb(var(--sombra) / 0.12);
 }
@@ -108,6 +165,30 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.5;
+}
+
+/*
+ * Fondo de color difuminado que se ve a traves del cristal. Es una capa fija:
+ * el contenido se desliza por encima y las tarjetas parecen flotar.
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 34rem at 0% -5%, var(--halo-1), transparent 70%),
+    radial-gradient(46rem 36rem at 105% 22%, var(--halo-2), transparent 70%),
+    radial-gradient(40rem 30rem at -5% 68%, var(--halo-3), transparent 70%),
+    radial-gradient(52rem 34rem at 90% 105%, var(--halo-4), transparent 70%);
+}
+
+/* La lista de opciones la pinta el sistema: necesita un color opaco. */
+option {
+  background-color: Canvas;
+  color: CanvasText;
 }
 
 h1,
@@ -153,6 +234,13 @@ label[for] {
   }
 }
 
+@keyframes flotar {
+  from {
+    transform: translateY(18px) scale(0.97);
+    opacity: 0;
+  }
+}
+
 @keyframes aparecer {
   from {
     opacity: 0;
@@ -163,20 +251,78 @@ label[for] {
 }
 
 @layer components {
+  /*
+   * Capas de cristal, de la mas baja a la mas alta:
+   * 1. panel y tarjeta: translucidos, sin desenfoque. Debajo solo tienen el
+   *    fondo, que ya esta difuminado; asi una lista larga no frena el movil.
+   *    (backdrop-filter tambien romperia los dialogos fixed que contienen.)
+   * 2. cristal: desenfoca lo que pasa por debajo (barras y cifras flotantes).
+   * 3. cristal-denso: menus y dialogos, casi opacos para leerse bien.
+   */
+  .panel {
+    /* relative: los textos sr-only de las tablas no ensanchan la pagina. */
+    @apply relative rounded-3xl border border-[var(--filo)] bg-superficie shadow-cristal;
+  }
+
   .tarjeta {
-    @apply rounded-2xl border border-borde bg-superficie p-5 shadow-suave;
+    @apply rounded-3xl border border-[var(--filo)] bg-superficie p-5 shadow-cristal;
   }
 
   .tarjeta-enlace {
-    @apply transition-[box-shadow,border-color,transform] duration-200 hover:border-borde-fuerte hover:shadow-elevada active:scale-[0.99];
+    @apply transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-cristal-alta active:translate-y-0 active:scale-[0.98];
+  }
+
+  .cristal {
+    @apply border border-[var(--filo)] bg-[var(--cristal)] shadow-cristal-alta backdrop-blur-xl backdrop-saturate-150;
+  }
+
+  /*
+   * Barras flotantes del movil. El desenfoque va en una capa mas alta que la
+   * barra y recortada a su forma: aplicado directamente, en una barra tan baja
+   * se pierde cerca de los bordes y se lee el texto que pasa por debajo.
+   */
+  .cristal-barra {
+    @apply border border-[var(--filo)] shadow-cristal-alta;
+  }
+
+  .cristal-barra::before {
+    content: "";
+    position: absolute;
+    inset: -3rem -0.75rem;
+    z-index: -1;
+    pointer-events: none;
+    clip-path: inset(3rem 0.75rem round 2.5rem);
+    background-color: var(--cristal-barra);
+    @apply backdrop-blur-lg backdrop-saturate-150;
+  }
+
+  .cristal-denso {
+    @apply border border-[var(--filo)] bg-[var(--cristal-denso)] shadow-cristal-alta backdrop-blur-2xl backdrop-saturate-150;
+  }
+
+  /* Cifras que flotan sobre la portada del Panel. */
+  .dato-flotante {
+    @apply rounded-3xl border border-[var(--filo)] bg-[var(--cristal)] p-4 shadow-cristal-alta backdrop-blur-xl backdrop-saturate-150 motion-safe:animate-[flotar_480ms_cubic-bezier(0.2,0.9,0.25,1)_backwards];
+  }
+
+  .dato-flotante:nth-child(2) {
+    animation-delay: 60ms;
+  }
+
+  .dato-flotante:nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  .dato-flotante:nth-child(4) {
+    animation-delay: 180ms;
   }
 
   .boton {
-    @apply inline-flex min-h-11 select-none items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60;
+    @apply inline-flex min-h-11 select-none items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60;
   }
 
   .boton-principal {
-    @apply bg-principal text-sobre-principal shadow-suave hover:bg-principal-oscuro;
+    @apply bg-principal text-sobre-principal shadow-[inset_0_1px_0_rgb(255_255_255/0.28),0_8px_18px_-10px_var(--principal)] hover:bg-principal-oscuro;
   }
 
   .boton-suave {
@@ -184,7 +330,7 @@ label[for] {
   }
 
   .boton-borde {
-    @apply border border-borde bg-superficie text-tinta hover:border-borde-fuerte hover:bg-hundido;
+    @apply border border-borde bg-superficie text-tinta shadow-[inset_0_1px_0_var(--brillo)] hover:border-borde-fuerte hover:bg-hundido;
   }
 
   .boton-peligro {
@@ -224,11 +370,26 @@ label[for] {
   }
 
   .icono-seccion {
-    @apply grid size-10 shrink-0 place-items-center rounded-xl;
+    @apply grid size-10 shrink-0 place-items-center rounded-xl shadow-[inset_0_1px_0_var(--brillo),0_4px_10px_-6px_rgb(var(--sombra)/0.35)];
   }
 }
 
 @media print {
+  :root {
+    --superficie: transparent;
+    --cristal: transparent;
+    --filo: #cbd6d3;
+  }
+  body::before {
+    display: none;
+  }
+  .panel,
+  .tarjeta,
+  .cristal,
+  .dato-flotante {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
   .no-imprimir {
     display: none !important;
   }

@@ -110,7 +110,7 @@ export default async function PaginaPanel() {
 
   return (
     <div className="space-y-6 lg:space-y-8">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-marca to-marca-oscuro px-5 py-6 text-white shadow-elevada sm:px-7 sm:py-8">
+      <section className="relative overflow-hidden rounded-[2rem] border border-white/25 bg-gradient-to-br from-marca/90 to-marca-oscuro/95 px-5 pb-16 pt-6 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_24px_44px_-20px_rgb(15_118_110/0.6)] sm:px-7 sm:pb-20 sm:pt-8">
         <div
           className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-white/10"
           aria-hidden
@@ -167,7 +167,7 @@ export default async function PaginaPanel() {
 
       {gestion ? (
         <>
-          <section aria-label="Resumen de la comunidad" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <section aria-label="Resumen de la comunidad" className="relative -mt-16 grid grid-cols-2 gap-3 px-3 lg:-mt-20 lg:grid-cols-4 lg:px-5">
             {(gestion.tesoreria || saldo !== null) && (
               <IndicadorSaldo
                 saldo={gestion.tesoreria?.saldo ?? saldo ?? 0}
@@ -237,7 +237,7 @@ export default async function PaginaPanel() {
       ) : (
         <>
           {saldo !== null && (
-            <section aria-label="Resumen de la comunidad" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <section aria-label="Resumen de la comunidad" className="relative -mt-16 grid gap-3 px-3 sm:grid-cols-2 lg:-mt-20 lg:px-5">
               <IndicadorSaldo saldo={saldo} fecha={fechaSaldo} enlace={verFinanzas} />
             </section>
           )}
@@ -472,11 +472,11 @@ function Indicador({
   );
 
   return href ? (
-    <Link href={href} className="tarjeta tarjeta-enlace group flex flex-col p-4">
+    <Link href={href} className="dato-flotante tarjeta-enlace group flex flex-col">
       {contenido}
     </Link>
   ) : (
-    <div className="tarjeta flex flex-col p-4">{contenido}</div>
+    <div className="dato-flotante flex flex-col">{contenido}</div>
   );
 }
 

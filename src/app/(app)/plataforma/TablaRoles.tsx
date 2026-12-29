@@ -139,7 +139,7 @@ export function TablaRoles({ roles }: { roles: RolSistema[] }) {
   const [editando, setEditando] = useState<string | null>(null);
 
   return (
-    <div className="overflow-x-auto rounded-2xl border border-borde bg-superficie">
+    <div className="overflow-x-auto panel">
       <table className="w-full min-w-[680px] text-sm">
         <thead className="bg-hundido text-left text-xs uppercase tracking-wider text-suave">
           <tr>

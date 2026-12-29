@@ -26,7 +26,7 @@ export function MarcoUnirse({
         </div>
       </header>
       <section className="-mt-10 px-4 pb-10">
-        <div className="mx-auto w-full max-w-lg rounded-3xl border border-borde bg-superficie p-5 shadow-flotante sm:p-7">
+        <div className="mx-auto w-full max-w-lg cristal-denso rounded-3xl p-5 sm:p-7">
           {children}
         </div>
       </section>

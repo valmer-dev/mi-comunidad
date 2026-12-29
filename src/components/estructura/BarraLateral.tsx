@@ -65,7 +65,7 @@ export function BarraLateral({
   ];
 
   return (
-    <aside className="no-imprimir sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-borde bg-superficie px-3 py-6 lg:flex">
+    <aside className="no-imprimir cristal sticky top-4 my-4 ml-4 hidden h-[calc(100dvh-2rem)] w-64 shrink-0 flex-col rounded-[2rem] px-3 py-6 lg:flex">
       <Link href="/panel" className="flex items-center gap-3 px-3">
         <LogoSimbolo className="size-10 shrink-0 rounded-[22%] shadow-elevada" />
         <span className="min-w-0">

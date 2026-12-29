@@ -533,12 +533,12 @@ export function TablaVecinos({
       </div>
 
       {vecinos.length === 0 ? (
-        <p className="rounded-2xl border border-borde bg-superficie px-4 py-8 text-center text-sm text-suave">
+        <p className="panel px-4 py-8 text-center text-sm text-suave">
           Todavía no hay vecinos en esta comunidad. Usa «Añadir vecino» para dar
           de alta al primero.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-borde bg-superficie">
+        <div className="overflow-x-auto panel">
           <table className="w-full min-w-[760px] text-sm">
             <thead className="bg-hundido text-left text-xs uppercase tracking-wider text-suave">
               <tr>

@@ -293,7 +293,7 @@ export default async function PaginaFinanzas() {
             {editaFinanzas && <FormularioMovimiento tipo="ingreso" hoy={hoy} />}
           </div>
           {ingresosAnio.length > 0 ? (
-            <ul className="divide-y divide-borde overflow-hidden rounded-2xl border border-borde bg-superficie">
+            <ul className="divide-y divide-borde overflow-hidden panel">
               {ingresosAnio.slice(0, 12).map((ingreso) => (
                 <li key={ingreso.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 text-sm">
                   <div className="min-w-0 flex-1">
@@ -325,7 +325,7 @@ export default async function PaginaFinanzas() {
             {editaFinanzas && <FormularioMovimiento tipo="fondo" hoy={hoy} />}
           </div>
           {(movimientosFondo ?? []).length > 0 ? (
-            <ul className="divide-y divide-borde overflow-hidden rounded-2xl border border-borde bg-superficie">
+            <ul className="divide-y divide-borde overflow-hidden panel">
               {(movimientosFondo ?? []).slice(0, 12).map((movimiento) => (
                 <li key={movimiento.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 text-sm">
                   <div className="min-w-0 flex-1">
@@ -383,7 +383,7 @@ export default async function PaginaFinanzas() {
           Últimos gastos ({listaGastos.length})
         </h2>
         {listaGastos.length > 0 ? (
-          <div className="overflow-x-auto rounded-2xl border border-borde bg-superficie">
+          <div className="overflow-x-auto panel">
             <table className="w-full text-sm">
               <thead className="bg-hundido text-left text-xs uppercase tracking-wider text-suave">
                 <tr>

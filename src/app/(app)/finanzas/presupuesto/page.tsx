@@ -289,7 +289,7 @@ export default async function PaginaPresupuesto(props: PageProps<"/finanzas/pres
       {filasComparacion.length > 0 && (
         <section className="mt-8">
           <h2 className="sobretitulo mb-3">Presupuestado frente a gastado</h2>
-          <div className="overflow-x-auto rounded-2xl border border-borde bg-superficie">
+          <div className="overflow-x-auto panel">
             <table className="w-full min-w-[480px] text-sm">
               <thead className="bg-hundido text-left text-xs uppercase tracking-wider text-suave">
                 <tr>
@@ -361,7 +361,7 @@ export default async function PaginaPresupuesto(props: PageProps<"/finanzas/pres
         </div>
 
         {junta && porVivienda.length > 0 && (
-          <div className="mt-4 overflow-x-auto rounded-2xl border border-borde bg-superficie">
+          <div className="mt-4 overflow-x-auto panel">
             <table className="w-full min-w-[640px] text-sm">
               <thead className="bg-hundido text-left text-xs uppercase tracking-wider text-suave">
                 <tr>

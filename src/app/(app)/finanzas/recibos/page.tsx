@@ -154,7 +154,7 @@ export default async function PaginaRecibos(props: PageProps<"/finanzas/recibos"
       <section className="mt-8">
         <h2 className="sobretitulo mb-3">Estado de cuentas por vivienda</h2>
         {fincas.length > 0 ? (
-          <div className="overflow-hidden rounded-2xl border border-borde bg-superficie">
+          <div className="overflow-hidden panel">
             <table className="w-full text-sm">
               <thead className="bg-hundido text-left text-xs uppercase tracking-wider text-suave">
                 <tr>
