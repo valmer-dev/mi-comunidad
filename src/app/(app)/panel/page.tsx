@@ -110,7 +110,7 @@ export default async function PaginaPanel() {
 
   return (
     <div className="space-y-6 lg:space-y-8">
-      <section className="relative overflow-hidden rounded-[2rem] border border-white/25 bg-gradient-to-br from-marca/90 to-marca-oscuro/95 px-5 pb-16 pt-6 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_24px_44px_-20px_rgb(15_118_110/0.6)] sm:px-7 sm:pb-20 sm:pt-8">
+      <section className="relative overflow-hidden rounded-[2rem] border border-white/25 bg-gradient-to-br from-marca/90 to-marca-oscuro/95 px-4 py-5 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_24px_44px_-20px_rgb(15_118_110/0.6)] sm:px-7 sm:py-8">
         <div
           className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-white/10"
           aria-hidden
@@ -128,36 +128,36 @@ export default async function PaginaPanel() {
             {comunidad.nombre}
             {comunidad.direccion ? ` · ${comunidad.direccion}` : ""}
           </p>
-          <div className="mt-5 flex flex-wrap gap-2">
+          <div className="mt-5 grid auto-cols-fr grid-flow-col gap-2 sm:flex sm:flex-wrap">
             <Link
               href="/incidencias"
-              className="boton bg-white text-marca-oscuro shadow-suave hover:bg-white/90"
+              className="boton accion-portada border border-white bg-white text-marca-oscuro shadow-suave hover:bg-white/90"
             >
-              <Plus className="size-4" aria-hidden />
+              <Plus className="size-5 sm:size-4" aria-hidden />
               Reportar incidencia
             </Link>
             <Link
               href="/tablon"
-              className="boton bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25"
+              className="boton accion-portada border border-white/25 bg-white/15 text-white hover:bg-white/25"
             >
-              <Megaphone className="size-4" aria-hidden />
+              <Megaphone className="size-5 sm:size-4" aria-hidden />
               Ver tablón
             </Link>
             {puedeGestionarVecinos(permisos) && (
               <Link
                 href="/vecinos#invitacion"
-                className="boton bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25"
+                className="boton accion-portada border border-white/25 bg-white/15 text-white hover:bg-white/25"
               >
-                <Link2 className="size-4" aria-hidden />
+                <Link2 className="size-5 sm:size-4" aria-hidden />
                 Invitar vecinos
               </Link>
             )}
             {(puedeCrearComunidades || misComunidades.length > 1) && (
               <Link
                 href="/comunidades"
-                className="boton bg-white/15 text-white ring-1 ring-white/25 hover:bg-white/25"
+                className="boton accion-portada border border-white/25 bg-white/15 text-white hover:bg-white/25"
               >
-                <Building2 className="size-4" aria-hidden />
+                <Building2 className="size-5 sm:size-4" aria-hidden />
                 {puedeCrearComunidades ? "Crear comunidad" : "Mis comunidades"}
               </Link>
             )}
@@ -167,7 +167,7 @@ export default async function PaginaPanel() {
 
       {gestion ? (
         <>
-          <section aria-label="Resumen de la comunidad" className="relative -mt-16 grid grid-cols-2 gap-3 lg:-mt-20 lg:grid-cols-4">
+          <section aria-label="Resumen de la comunidad" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {(gestion.tesoreria || saldo !== null) && (
               <IndicadorSaldo
                 saldo={gestion.tesoreria?.saldo ?? saldo ?? 0}
@@ -237,7 +237,7 @@ export default async function PaginaPanel() {
       ) : (
         <>
           {saldo !== null && (
-            <section aria-label="Resumen de la comunidad" className="relative -mt-16 grid gap-3 sm:grid-cols-2 lg:-mt-20">
+            <section aria-label="Resumen de la comunidad" className="grid gap-3 sm:grid-cols-2">
               <IndicadorSaldo saldo={saldo} fecha={fechaSaldo} enlace={verFinanzas} />
             </section>
           )}
