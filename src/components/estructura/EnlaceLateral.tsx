@@ -20,9 +20,9 @@ export function EnlaceLateral({ href, etiqueta, icono: Icono, contador = 0 }: Pr
     <Link
       href={href}
       className={cn(
-        "relative flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium transition-colors",
+        "relative flex min-h-11 items-center gap-3 rounded-full px-4 py-2.5 text-[15px] font-medium transition-colors",
         activo
-          ? "bg-principal/10 font-semibold text-principal-oscuro before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-principal"
+          ? "bg-principal/15 font-semibold text-principal-oscuro shadow-[inset_0_1px_0_var(--brillo)]"
           : "text-suave hover:bg-hundido hover:text-tinta",
       )}
       aria-current={activo ? "page" : undefined}

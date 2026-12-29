@@ -15,7 +15,7 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/panel",
     scope: "/",
     display: "standalone",
-    background_color: "#f4f7f6",
+    background_color: "#e3efee",
     theme_color: "#0f766e",
     lang: "es",
     dir: "ltr",

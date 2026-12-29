@@ -194,7 +194,7 @@ export default async function PaginaVecinos() {
             <Users className="size-4.5 text-principal" aria-hidden />
             Casas y pisos ({fincas?.length})
           </h2>
-          <div className="overflow-x-auto rounded-2xl border border-borde bg-superficie">
+          <div className="overflow-x-auto panel">
             <table className="w-full text-sm">
               <thead className="bg-hundido text-left text-xs uppercase tracking-wider text-suave">
                 <tr>

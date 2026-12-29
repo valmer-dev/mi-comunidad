@@ -43,7 +43,7 @@ export function ListaRecibos({
   }
 
   return (
-    <ul className="divide-y divide-borde overflow-hidden rounded-2xl border border-borde bg-superficie">
+    <ul className="divide-y divide-borde overflow-hidden panel">
       {recibos.map((recibo) => {
         const pendiente = pendienteDe(recibo);
         const cobrado = cobradoDe(recibo);

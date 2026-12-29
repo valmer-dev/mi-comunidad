@@ -127,7 +127,7 @@ export function CertificadosDeuda({
       )}
 
       {certificados.length > 0 ? (
-        <ul className="divide-y divide-borde overflow-hidden rounded-2xl border border-borde bg-superficie">
+        <ul className="divide-y divide-borde overflow-hidden panel">
           {certificados.map((c) => (
             <li key={c.id} className="flex flex-wrap items-center gap-3 px-4 py-2.5 text-sm">
               <div className="min-w-0 flex-1">

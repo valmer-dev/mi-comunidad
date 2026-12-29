@@ -39,8 +39,8 @@ export function Estructura({
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header
-          className="no-imprimir sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-borde/80 bg-fondo/80 px-4 py-3 backdrop-blur-xl lg:hidden"
-          style={{ paddingTop: "calc(0.75rem + env(safe-area-inset-top))" }}
+          className="no-imprimir cristal-barra sticky z-30 mx-3 flex items-center justify-between gap-3 rounded-full py-1.5 pl-3 pr-1.5 lg:hidden"
+          style={{ top: "calc(0.5rem + env(safe-area-inset-top))", marginTop: "calc(0.5rem + env(safe-area-inset-top))" }}
         >
           <Link href="/panel" className="flex min-w-0 items-center gap-2.5">
             <LogoSimbolo className="size-9 shrink-0 rounded-[22%] shadow-suave" />
@@ -85,7 +85,7 @@ export function Estructura({
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-32 pt-5 sm:px-6 lg:px-10 lg:pb-14 lg:pt-10">
+        <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-36 pt-5 sm:px-6 lg:px-10 lg:pb-14 lg:pt-10">
           {children}
         </main>
       </div>

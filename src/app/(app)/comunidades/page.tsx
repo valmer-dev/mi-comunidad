@@ -61,7 +61,7 @@ export default async function PaginaComunidades() {
               })}
             </ul>
           ) : (
-            <p className="rounded-2xl border border-borde bg-superficie px-4 py-8 text-center text-sm text-suave">
+            <p className="panel px-4 py-8 text-center text-sm text-suave">
               Todavía no perteneces a ninguna comunidad.
             </p>
           )}

@@ -97,8 +97,8 @@ export function NavegacionMovil({
           role="dialog"
           aria-modal="true"
           aria-label="Más secciones"
-          className="fixed inset-x-0 bottom-0 z-50 mx-auto w-full max-w-lg rounded-t-3xl border border-b-0 border-borde bg-superficie px-3 pt-2 shadow-flotante motion-safe:animate-[subir-hoja_220ms_cubic-bezier(0.2,0.8,0.2,1)] lg:hidden"
-          style={{ paddingBottom: "calc(5rem + env(safe-area-inset-bottom))" }}
+          className="cristal-denso fixed inset-x-3 z-50 mx-auto max-w-lg rounded-[2rem] p-3 pt-2 motion-safe:animate-[subir-hoja_220ms_cubic-bezier(0.2,0.8,0.2,1)] lg:hidden"
+          style={{ bottom: "calc(5.75rem + env(safe-area-inset-bottom))" }}
         >
           <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-borde-fuerte" aria-hidden />
           <div className="flex items-center justify-between px-2 pb-2">
@@ -140,7 +140,7 @@ export function NavegacionMovil({
           <form action={cerrarSesion} className="mt-3 border-t border-borde pt-2">
             <button
               type="submit"
-              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold text-peligro transition-colors hover:bg-peligro-claro"
+              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-3 text-sm font-semibold text-peligro transition-colors hover:bg-peligro-claro"
             >
               <LogOut className="size-[18px] shrink-0" aria-hidden />
               Cerrar sesión
@@ -150,13 +150,13 @@ export function NavegacionMovil({
       )}
 
       <nav
-        className="no-imprimir fixed inset-x-0 bottom-0 z-50 border-t border-borde bg-superficie/90 backdrop-blur-xl lg:hidden"
-        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+        className="no-imprimir cristal-barra fixed inset-x-3 z-50 mx-auto max-w-lg rounded-full lg:hidden"
+        style={{ bottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
         aria-label="Navegación móvil"
       >
         <ul
           className={cn(
-            "mx-auto grid max-w-lg px-1",
+            "grid px-2",
             enlacesPrincipales.length === 4 ? "grid-cols-5" : "grid-cols-4",
           )}
         >

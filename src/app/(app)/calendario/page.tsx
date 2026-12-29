@@ -93,7 +93,7 @@ export default async function PaginaCalendario() {
                 <h2 className={`sobretitulo mb-3 ${grupo.tono ?? ""}`}>
                   {grupo.titulo} ({grupo.eventos.length})
                 </h2>
-                <ul className="divide-y divide-borde overflow-hidden rounded-2xl border border-borde bg-superficie">
+                <ul className="divide-y divide-borde overflow-hidden panel">
                   {grupo.eventos.map((evento) => {
                     const dias = diasEntre(hoy, evento.fecha);
                     const cerca = dias >= 0 && dias <= evento.avisoDias;
@@ -107,7 +107,7 @@ export default async function PaginaCalendario() {
                             {dias === 0 ? "hoy" : dias < 0 ? `hace ${-dias} días` : `en ${dias} días`}
                           </p>
                         </div>
-                        <div className="min-w-0 flex-1">
+                        <div className="min-w-40 flex-1">
                           <p className="font-medium">
                             {evento.href ? (
                               <Link href={evento.href} className="hover:underline">

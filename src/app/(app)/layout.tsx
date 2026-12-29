@@ -29,7 +29,7 @@ export default async function LayoutApp({
     return (
       <div className="min-h-dvh">
         <header
-          className="no-imprimir border-b border-borde bg-superficie px-4 py-3"
+          className="no-imprimir cristal rounded-b-3xl px-4 py-3"
           style={{ paddingTop: "calc(0.75rem + env(safe-area-inset-top))" }}
         >
           <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3">

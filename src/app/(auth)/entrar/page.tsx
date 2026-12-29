@@ -68,7 +68,7 @@ export default async function PaginaEntrar({
 
       {/* Formulario */}
       <section className="relative -mt-6 flex flex-1 items-start justify-center px-4 pb-10 lg:mt-0 lg:items-center lg:px-12 lg:py-10">
-        <div className="w-full max-w-md rounded-3xl border border-borde bg-superficie p-6 shadow-flotante sm:p-8 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
+        <div className="w-full max-w-md cristal-denso rounded-3xl p-6 sm:p-8">
           <h2 className="text-2xl font-semibold tracking-tight">Accede a tu cuenta</h2>
           <p className="mt-1.5 text-[15px] text-suave">
             Usa tu teléfono o tu correo y tu contraseña.

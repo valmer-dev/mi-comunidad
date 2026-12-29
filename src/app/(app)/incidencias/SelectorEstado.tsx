@@ -96,7 +96,7 @@ export function SelectorEstado({ id, estado }: { id: string; estado: string }) {
           aria-modal="true"
           aria-labelledby={`titulo-estado-${id}`}
         >
-          <div className="w-full max-w-md rounded-2xl border border-borde bg-superficie p-5 shadow-xl">
+          <div className="w-full max-w-md cristal-denso rounded-3xl p-5">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h2 id={`titulo-estado-${id}`} className="text-lg font-semibold">

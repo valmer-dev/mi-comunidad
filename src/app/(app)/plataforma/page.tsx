@@ -315,7 +315,7 @@ export default async function PaginaPlataforma() {
             </div>
           </>
         ) : (
-          <p className="rounded-2xl border border-borde bg-superficie px-4 py-8 text-center text-sm text-suave">
+          <p className="panel px-4 py-8 text-center text-sm text-suave">
             Crea una comunidad o entra en una para ver y enviar su invitación.
           </p>
         )}
@@ -350,7 +350,7 @@ export default async function PaginaPlataforma() {
               <Users className="size-4.5 text-principal" aria-hidden />
               Vecinos
             </h2>
-            <p className="rounded-2xl border border-borde bg-superficie px-4 py-8 text-center text-sm text-suave">
+            <p className="panel px-4 py-8 text-center text-sm text-suave">
               Entra en una comunidad para gestionar sus vecinos.
             </p>
           </div>

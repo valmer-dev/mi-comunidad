@@ -14,7 +14,7 @@ const ESTADO_INICIAL: EstadoObligacion = {};
 export function AccionesObligacion({ id, titulo, repite }: { id: string; titulo: string; repite: boolean }) {
   const [estado, accion, pendiente] = useActionState(completarObligacion, ESTADO_INICIAL);
   return (
-    <div className="flex flex-col items-end gap-1">
+    <div className="ml-auto flex flex-col items-end gap-1">
       <div className="flex flex-wrap items-center gap-2">
         <form action={accion}>
           <input type="hidden" name="id" value={id} />
