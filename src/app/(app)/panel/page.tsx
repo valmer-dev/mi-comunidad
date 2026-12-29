@@ -167,7 +167,7 @@ export default async function PaginaPanel() {
 
       {gestion ? (
         <>
-          <section aria-label="Resumen de la comunidad" className="relative -mt-16 grid grid-cols-2 gap-3 px-3 lg:-mt-20 lg:grid-cols-4 lg:px-5">
+          <section aria-label="Resumen de la comunidad" className="relative -mt-16 grid grid-cols-2 gap-3 lg:-mt-20 lg:grid-cols-4">
             {(gestion.tesoreria || saldo !== null) && (
               <IndicadorSaldo
                 saldo={gestion.tesoreria?.saldo ?? saldo ?? 0}
@@ -237,7 +237,7 @@ export default async function PaginaPanel() {
       ) : (
         <>
           {saldo !== null && (
-            <section aria-label="Resumen de la comunidad" className="relative -mt-16 grid gap-3 px-3 sm:grid-cols-2 lg:-mt-20 lg:px-5">
+            <section aria-label="Resumen de la comunidad" className="relative -mt-16 grid gap-3 sm:grid-cols-2 lg:-mt-20">
               <IndicadorSaldo saldo={saldo} fecha={fechaSaldo} enlace={verFinanzas} />
             </section>
           )}

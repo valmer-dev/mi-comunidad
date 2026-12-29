@@ -41,6 +41,8 @@
   --neutro: #475569;
   --neutro-claro: #eef2f6;
   --sombra: 15 23 42;
+  /* Distancia del menu inferior al borde: cerca, pero sin tocar la barra de gestos. */
+  --menu-abajo: max(0.75rem, calc(env(safe-area-inset-bottom) - 0.75rem));
 }
 
 @media (prefers-color-scheme: dark) {
@@ -185,6 +187,17 @@ body::before {
     radial-gradient(52rem 34rem at 90% 105%, var(--halo-4), transparent 70%);
 }
 
+/*
+ * En el movil el color se apaga arriba y abajo hasta el tono liso que el
+ * iPhone pinta detras de la hora: asi no se ve un corte entre los dos.
+ */
+@media (width < 64rem) {
+  body::before {
+    -webkit-mask-image: linear-gradient(transparent, #000 11rem, #000 calc(100% - 11rem), transparent);
+    mask-image: linear-gradient(transparent, #000 11rem, #000 calc(100% - 11rem), transparent);
+  }
+}
+
 /* La lista de opciones la pinta el sistema: necesita un color opaco. */
 option {
   background-color: Canvas;
@@ -296,6 +309,26 @@ label[for] {
     @apply backdrop-blur-lg backdrop-saturate-150;
   }
 
+  /* Lo que se desplaza se desvanece antes de asomar por fuera de las barras. */
+  .borde-arriba,
+  .borde-abajo {
+    @apply pointer-events-none fixed inset-x-0 lg:hidden;
+  }
+
+  .borde-arriba {
+    top: 0;
+    z-index: 20;
+    height: calc(3rem + env(safe-area-inset-top));
+    background: linear-gradient(var(--fondo) calc(0.75rem + env(safe-area-inset-top)), transparent);
+  }
+
+  .borde-abajo {
+    bottom: 0;
+    z-index: 30;
+    height: calc(var(--menu-abajo) + 4.5rem);
+    background: linear-gradient(to top, var(--fondo) calc(var(--menu-abajo) + 0.75rem), transparent);
+  }
+
   .cristal-denso {
     @apply border border-[var(--filo)] bg-[var(--cristal-denso)] shadow-cristal-alta backdrop-blur-2xl backdrop-saturate-150;
   }
@@ -390,7 +423,9 @@ label[for] {
     box-shadow: none !important;
     backdrop-filter: none !important;
   }
-  .no-imprimir {
+  .no-imprimir,
+  .borde-arriba,
+  .borde-abajo {
     display: none !important;
   }
   body {

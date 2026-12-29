@@ -82,6 +82,7 @@ export function NavegacionMovil({
 
   return (
     <>
+      <div className="borde-abajo" aria-hidden />
       {abierto && (
         <button
           type="button"
@@ -97,8 +98,8 @@ export function NavegacionMovil({
           role="dialog"
           aria-modal="true"
           aria-label="Más secciones"
-          className="cristal-denso fixed inset-x-3 z-50 mx-auto max-w-lg rounded-[2rem] p-3 pt-2 motion-safe:animate-[subir-hoja_220ms_cubic-bezier(0.2,0.8,0.2,1)] lg:hidden"
-          style={{ bottom: "calc(5.75rem + env(safe-area-inset-bottom))" }}
+          className="cristal-denso fixed inset-x-4 z-50 mx-auto max-w-lg rounded-[2rem] p-3 pt-2 motion-safe:animate-[subir-hoja_220ms_cubic-bezier(0.2,0.8,0.2,1)] lg:hidden"
+          style={{ bottom: "calc(5rem + var(--menu-abajo))" }}
         >
           <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-borde-fuerte" aria-hidden />
           <div className="flex items-center justify-between px-2 pb-2">
@@ -150,8 +151,8 @@ export function NavegacionMovil({
       )}
 
       <nav
-        className="no-imprimir cristal-barra fixed inset-x-3 z-50 mx-auto max-w-lg rounded-full lg:hidden"
-        style={{ bottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
+        className="no-imprimir cristal-barra fixed inset-x-4 z-50 mx-auto max-w-lg rounded-full lg:hidden"
+        style={{ bottom: "var(--menu-abajo)" }}
         aria-label="Navegación móvil"
       >
         <ul

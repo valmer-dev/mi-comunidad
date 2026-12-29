@@ -37,9 +37,10 @@ export function Estructura({
         notificacionesSinLeer={notificacionesSinLeer}
       />
 
+      <div className="borde-arriba" aria-hidden />
       <div className="flex min-w-0 flex-1 flex-col">
         <header
-          className="no-imprimir cristal-barra sticky z-30 mx-3 flex items-center justify-between gap-3 rounded-full py-1.5 pl-3 pr-1.5 lg:hidden"
+          className="no-imprimir cristal-barra sticky z-30 mx-4 flex sm:mx-6 items-center justify-between gap-3 rounded-full py-1.5 pl-3 pr-1.5 lg:hidden"
           style={{ top: "calc(0.5rem + env(safe-area-inset-top))", marginTop: "calc(0.5rem + env(safe-area-inset-top))" }}
         >
           <Link href="/panel" className="flex min-w-0 items-center gap-2.5">
